@@ -11,6 +11,8 @@ export default defineConfig({
   datasource: {
     url: process.env["DIRECT_URL"]!,
     // Used by `prisma migrate diff` to build a throwaway copy of the schema.
-    shadowDatabaseUrl: process.env["SHADOW_DATABASE_URL"],
+    ...(process.env["SHADOW_DATABASE_URL"]
+      ? { shadowDatabaseUrl: process.env["SHADOW_DATABASE_URL"] }
+      : {}),
   },
 });
